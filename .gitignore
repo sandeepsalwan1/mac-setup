@@ -51,3 +51,6 @@ __pycache__/
 # "All rights reserved" notice, so it must not be published from here. Note that a
 # GitHub web upload bypasses this file entirely; that is how it was published once.
 /Clean code agent. .md
+
+.stow-notes.md
+.stow-archive.md

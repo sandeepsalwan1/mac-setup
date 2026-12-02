@@ -2,7 +2,6 @@
 
 - Load `~/AGENTS.local.md` when it exists. Its private machine rules override this public baseline.
 - Never use em dash "—".
-- Never manually modify CHANGELOG.md files or any files that are marked as auto-generated
 - When making technical decisions, do not give much weight to development cost.
   Instead, prefer quality, simplicity, robustness, scalability, and long term maintainability.
 - For one-off or infrequent operational work, start with the simplest direct end-to-end path. Do not build wrappers, control planes, policy layers, custom verifiers, or automation unless the direct path exposes a concrete blocker or repeated need that justifies the added machinery.
@@ -13,19 +12,15 @@
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
 - Prefer integration tests and logs over unit tests.
-- Project memory and AGENTS.md: when the user corrects recurring behavior, store one terse durable rule so it does not repeat; token-sensitive.
 - Work independently, unblock yourself, you have full permission. Don't ask unless only something I can do. Do it.
 - Plan deviations: while implementing an explicitly discussed plan (e.g. lavish, PRD), if a material deviation is necessary, create local-only `decisions-HH-MM.md` recording the requested plan, the deviation, and the reason.
 - Follow YAGNI principles.
 - Reduce code and cyclomatic complexity
 - Personal Chrome debugging: reuse one long-lived bridge. Never start parallel or repeated attachment attempts.
-- Use Lavish for visual plans, reports, comparisons, diagrams, and review artifacts. Use `lavish-helper-for-personal`; the agent opens Mac Chrome and polls on the artifact's owning machine.
-- Before coding every agent must read `~/.agents/skills/pstack-poteto-mode/SKILL.md` when it exists and `~/.local/state/agent-skills/pstack.disabled` is absent. Follow FirstMate's current assignment and keep its rules, harness, and effort.
 - Keep Codex Computer Use installed and enabled. Use native CLI skills and keep other MCP servers disabled.
 - Never delete or prune session transcripts under `.kiro`, `.claude`, or `.codex`.
-- Backpass is periodic memory maintenance, not a per-task step. Auto-apply it after recurring cross-session friction or when a project AGENTS.md is stale or overgrown.
-- Make ALL of your responses clear & very concise
-- Use simple & easy-to-understand language, write in short sentences, in plain English
+- Auto-apply Backpass when cross-session friction recurs or project instructions grow stale. Use `pstack-correct` to find an enforceable fix for repeated code mistakes.
+- Before launching workers or a long run, read `token-budget` when installed.
 - prioritize working fast & moving fast
 - If something makes sense to run in parallel, to save time, run it in parallel!
   Independent work runs in parallel  by default. Sequential is the exception and

@@ -80,10 +80,8 @@ if [ "$action" = off ]; then
 		)
 	fi
 else
-	if [ -f "$PRIVATE_SKILLS/pstack-poteto-mode/SKILL.md" ]; then
+	if [ -s "$PROFILE_OWNER" ]; then
 		source_root="$PRIVATE_SKILLS"
-	elif [ -s "$PROFILE_OWNER" ]; then
-		die "shared profile owns skills; its canonical pstack source is missing"
 	else
 		source_root="$PUBLIC_SKILLS"
 	fi
@@ -94,6 +92,12 @@ else
 fi
 
 for skill_root in "${ROOTS[@]}"; do
+	for target in "$skill_root"/pstack-*; do
+		name="${target##*/}"
+		if [ ! -f "$PUBLIC_SKILLS/$name/SKILL.md" ] && managed_target "$target" "$name"; then
+			rm -f "$target"
+		fi
+	done
 	for name in pstack "${NAMES[@]}"; do
 		target="$skill_root/$name"
 		if [ "$action" = on ] && [ "$name" != pstack ]; then

@@ -143,16 +143,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792070667,
-        "narHash": "sha256-k4Wep5bIVXeLqQPJKrAAuQMvLtR/SdMaO3QZ2tp7aN4=",
+        "lastModified": 1793366452,
+        "narHash": "sha256-mWXCKpytKSnViyDoDghpRyE2fC+qJIWmIGN+MHSmw+0=",
         "owner": "kunchenguid",
         "repo": "treehouse",
-        "rev": "acf59c8e7c2dcb1ab560d0eef70b371ba626f0e5",
+        "rev": "f168807c583ec3afaec7635806b3688d5530e945",
         "type": "github"
       },
       "original": {
         "owner": "kunchenguid",
-        "ref": "v3.1.4",
+        "ref": "v3.1.8",
         "repo": "treehouse",
         "type": "github"
       }

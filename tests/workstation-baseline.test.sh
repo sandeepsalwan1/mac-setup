@@ -5,17 +5,17 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
 expected_npm='npm@12.2.2
 acpx@0.22.0
-backpass@0.1.44
+backpass@0.1.46
 chrome-devtools-axi@0.1.46
 chrome-devtools-mcp@1.13.0
-gh-axi@0.1.51
-lavish-axi@0.1.96
-quota-axi@0.1.69
+gh-axi@0.1.52
+lavish-axi@0.1.100
+quota-axi@0.1.70
 tasks-axi@0.2.6
 @earendil-works/pi-coding-agent@1.5.2'
 actual_npm="$(grep -Ev '^[[:space:]]*(#|$)' "$ROOT/home/npm-globals.txt")"
 [ "$actual_npm" = "$expected_npm" ]
-grep -F 'treehouse.url = "github:kunchenguid/treehouse/v3.1.4";' "$ROOT/flake.nix" >/dev/null
+grep -F 'treehouse.url = "github:kunchenguid/treehouse/v3.1.8";' "$ROOT/flake.nix" >/dev/null
 grep -F "treehouse.packages.\${pkgs.stdenv.hostPlatform.system}.default" "$ROOT/home.nix" >/dev/null
 
 chrome_approval_helper="$ROOT/scripts/chrome-devtools-axi-native.swift"
@@ -41,7 +41,7 @@ jq -e '
   and .packages == [
     "npm:pi-web-access@0.47.0",
     "npm:@ryan_nookpi/pi-extension-codex-fast-mode@0.2.9",
-    "npm:compact-adviser@0.1.14"
+    "npm:compact-adviser@0.1.15"
   ]
 ' "$ROOT/home/.pi/agent/settings.json" >/dev/null
 

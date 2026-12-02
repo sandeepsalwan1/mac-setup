@@ -1,13 +1,10 @@
 ---
 name: pstack-typescript-best-practices
-description: "TypeScript best practices. Use when reading or editing any .ts or .tsx file."
+description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+paths: ["**/*.ts", "**/*.tsx"]
 ---
 
 # TypeScript best practices
-
-TypeScript best practices. Use when reading or editing any .ts or .tsx file.
-
-Apply the **type-system-discipline** principle skill first.
 
 | Rule | Summary |
 |------|---------|

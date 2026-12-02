@@ -24,6 +24,10 @@ REAL_ENVIRONMENT_GUIDE : <path to the dev-environment / integration guide for Ga
 KNOWN_NON_FINDINGS     : <path to the measured list of things that look broken and are not>
 LOCAL_HARNESS          : <path to the local verification harness, where heavy proof lives>
 EXTENSIONS             : <NONE, or an ordered comma-separated list of project-local Markdown files>
+PROJECT_LESSONS_GUIDE  : <path to the project review lessons guide>
+PROJECT_LESSONS        : <path to the project review lessons>
+PROJECT_LESSONS_LEDGER : <path to the raw project lessons ledger>
+REVIEWER_PROFILES      : <directory containing maintained project reviewer profiles>
 WORK_LOG               : <path to one shared current-working.md, or NONE>
 SLIM_REVIEWER          : <path to the Slim Reviewer prompt, or NONE>
 ```
@@ -216,6 +220,9 @@ If this file and a decisions record disagree about authority, the decisions reco
 | 6 | `REAL_ENVIRONMENT_GUIDE` and `LOCAL_HARNESS` |
 | 8 | `BASE_REVIEW` and the lessons files beside `HISTORICAL_MISTAKES` |
 | 0, all | `KNOWN_NON_FINDINGS` |
+| 10 - project review lessons | `PROJECT_LESSONS` |
+| 10 - the five steps for those lessons, read in full | `PROJECT_LESSONS_GUIDE` |
+| 13 - project reviewer profiles and checklists | `REVIEWER_PROFILES` |
 
 ### Prior evidence - read before commissioning any new review
 
@@ -627,6 +634,19 @@ Write anything you like locally to convince yourself - extra tests, scratch scri
 fixtures, a throwaway deploy simulation. Keep it out of the review unless it genuinely belongs in the
 package, leaving it untracked or outside the repository. The draft stays clean.
 
+### Gate 10: FOCUS ON THE PROJECT REVIEW LESSONS
+
+This is the project-specific twin of gate 2. Read the whole of
+`PROJECT_LESSONS_GUIDE`, then do its five steps, in order, for
+every file you change and every subsystem your packages belong to, running its commands from
+the directory containing the guide. `PROJECT_LESSONS` holds the
+lessons, each a real code snippet from a project review with the human comment it drew and the
+fix. Never read it end to end, and never load `PROJECT_LESSONS_LEDGER`. Open every lesson
+whose headline names a symbol, file, config key or mechanism your change touches. Do not skim them or
+substitute a summary. If your code looks like a lesson's DID, you are repeating that review. In the
+gate table, list each lesson id you opened and its verdict. Fix only defects supported by the current
+code and contract.
+
 ### Gate 11: Will it deploy everywhere without a failure or a page?
 
 Read the real pipeline this change deploys through: every stage, wave, zone step, approval step,
@@ -643,7 +663,36 @@ file, line, commit), and show the change keeps that shape. A test copies how the
 run tests (stages, Regions, zones, accounts, retries, names, cleanup). A canary copies how the
 integration tests and the other canaries do the same check. FAIL this gate for any new pattern,
 helper, alarm shape or pipeline step that has no existing source, unless the gate table says
-why no source exists and a second reader agrees.
+why no source exists and a second reader agrees. Copy max prefer same team and same what they already do this is most important gate like copy their behavior and code preferably same team 99.9% of time preferably.
+
+### Gate 13: CASE PROFILING - pass every comment the real reviewer would leave
+
+This is a critical gate. Find who will review this change: whoever reviewed this project's last changes. Do not research them
+yourself and do not pull their review history. Read your project's profile in
+`REVIEWER_PROFILES` in full: it names the reviewers, quotes what they
+actually commented, and ends in a checklist. If your project has no profile, say so in the gate
+table, use the gate 10 lessons those reviewers wrote instead (`grep ' · <alias> · '` on
+`PROJECT_LESSONS`), and tell the coordinator, which gives one worker the job of writing the
+profile, so 50 reviewers never research the same person. Check the diff against every checklist
+row. Then think like that reviewer: write down the five comments they are most likely to leave on
+this diff. Fix only what is a real defect. A likely comment that is not an error gets no new code
+(gates 0 and 5 still apply); answer it in the gate table instead. In the gate table, name the
+reviewer, list the five predicted comments, and give each one: fixed, with the commit, or why it is
+not a defect.
+
+### Gate 14: Will the pipeline carry it to prod by itself?
+
+A small gate beside gate 11. Read the pipeline from merge to the last prod stage, and FAIL this
+gate unless the change gets there with no surprise. Prove each pipeline failure we already had
+cannot happen again:
+
+1. The review showed mergeable, but the change conflicted with the target branch. Run `git merge-tree` against the live target branch right before you report.
+2. A newer target branch commit renamed a function the change called. Build against the pipeline's current dependency versions and the review's base.
+3. Review verification held promotion because the merged commits had no review linked, and
+   the revision that merged was not the approved one. Every merged commit links its review, and the
+   revision that merges is the approved one.
+4. A stage waited for its deployment window and for a disabled promotion. In the gate table, name every approval step, time window,
+   disabled promotion and manual unblock step between merge and prod, and who clicks each.
 
 ---
 
@@ -674,7 +723,7 @@ why no source exists and a second reader agrees.
 
 ## 7. WHEN YOU ARE DONE
 
-The only acceptable end state is **all ten gates PASS**. Resolve your own blockers: a failed gate is
+The only acceptable end state is **all listed gates PASS**. Resolve your own blockers: a failed gate is
 work to do, not a result to report. Rerun the gate you fixed until it passes.
 
 **No extra talk.** Do not hand back caveats, open questions, options, next steps, things you noticed, or

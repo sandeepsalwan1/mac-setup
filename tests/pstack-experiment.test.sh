@@ -14,9 +14,13 @@ for source_dir in "$ROOT"/skills/pstack-*; do
 	[ -f "$source_dir/SKILL.md" ]
 	NAMES+=("${source_dir##*/}")
 done
-[ "${#NAMES[@]}" -eq 46 ]
+expected=(architect bro correct create-formal-verification-skill create-verification-skill maintain-formal-verification-skill maintain-verification-skill principle-boundary-discipline principle-fix-root-causes principle-never-block-on-the-human principle-prove-it-works typescript-best-practices)
+[ "${#NAMES[@]}" -eq "${#expected[@]}" ]
+for name in "${expected[@]}"; do
+	[ -f "$ROOT/skills/pstack-$name/SKILL.md" ]
+done
 [ ! -e "$ROOT/skills/pstack" ]
-for name in pstack-sharpen pstack-ketchup pstack-ketchup-video pstack-statechart pstack-swarm pstack-setup-pstack pstack-poteto-help pstack-recall pstack-automate-me pstack-figure-it-out pstack-principle-exhaust-the-design-space; do
+for name in pstack-poteto-mode pstack-sharpen pstack-ketchup pstack-ketchup-video pstack-statechart pstack-swarm pstack-setup-pstack pstack-poteto-help pstack-recall pstack-automate-me pstack-figure-it-out pstack-principle-exhaust-the-design-space; do
 	[ ! -e "$ROOT/skills/$name" ]
 done
 if find "$ROOT"/skills/pstack-* -name guide.md -o -name catalog.md -o -name SOURCE.md | grep -q .; then
@@ -27,6 +31,11 @@ mkdir -p "$HOME/.codex/sessions" "$HOME/.claude/skills/personal"
 printf '%s\n' transcript >"$HOME/.codex/sessions/preserved.jsonl"
 printf '%s\n' keep >"$HOME/.claude/skills/personal/SKILL.md"
 ln -s "$ROOT/skills/pstack" "$HOME/.claude/skills/pstack"
+ln -s "$ROOT/skills/pstack-poteto-mode" "$HOME/.claude/skills/pstack-poteto-mode"
+ln -s "$HOME/.local/share/agent-skills/pstack-poteto-mode" "$HOME/.claude/skills/pstack-custom"
+"$LINKER"
+[ ! -L "$HOME/.claude/skills/pstack-poteto-mode" ]
+[ -L "$HOME/.claude/skills/pstack-custom" ]
 "$EXPERIMENT" on
 "$EXPERIMENT" on
 [ ! -L "$HOME/.claude/skills/pstack" ]
@@ -36,7 +45,7 @@ for skill_root in .skills .agents/skills .claude/skills .codex/skills .kiro/skil
 	done
 done
 [ -f "$HOME/.pi/agent/skills/pstack-typescript-best-practices/references/patterns.md" ]
-[ -f "$HOME/state/pi-firstmate/agent/skills/pstack-principle-guard-the-context-window/SKILL.md" ]
+[ -f "$HOME/state/pi-firstmate/agent/skills/pstack-principle-boundary-discipline/SKILL.md" ]
 "$EXPERIMENT" off
 "$EXPERIMENT" off
 "$LINKER"
@@ -62,7 +71,7 @@ for skill_root in .skills .agents/skills .claude/skills .codex/skills .kiro/skil
 done
 "$EXPERIMENT" off
 "$LINKER"
-[ ! -L "$HOME/.pi/agent/skills/pstack-poteto-mode" ]
+[ ! -L "$HOME/.pi/agent/skills/pstack-architect" ]
 "$EXPERIMENT" on
 
 if command -v pi >/dev/null 2>&1; then
@@ -108,10 +117,11 @@ for enabled in (True, False, True):
             command for command in response["data"]["commands"]
             if command.get("name", "").startswith("skill:pstack-")
         ]
-        assert len(commands) == (46 if enabled else 0), commands
+        assert len(commands) == (12 if enabled else 0), commands
         if enabled:
             names = {command["name"] for command in commands}
-            assert "skill:pstack-poteto-mode" in names
+            assert "skill:pstack-poteto-mode" not in names
+            assert "skill:pstack-architect" in names
             assert "skill:pstack-typescript-best-practices" in names
             for command in commands:
                 entry = Path(command["sourceInfo"]["path"])
@@ -138,7 +148,7 @@ for action in on off status; do
 	fi
 	grep -q 'preserving an unowned marker' "$HOME/marker.out"
 	cmp -s "$HOME/unrelated-state.txt" "$HOME/expected-state.txt"
-	[ -L "$HOME/.codex/skills/pstack-poteto-mode" ]
+	[ -L "$HOME/.codex/skills/pstack-architect" ]
 done
 rm "$HOME/state/agent-skills/pstack.disabled"
 "$EXPERIMENT" off
@@ -152,15 +162,15 @@ cmp -s "$HOME/unrelated-state.txt" "$HOME/expected-state.txt"
 "$EXPERIMENT" on
 cmp -s "$HOME/unrelated-state.txt" "$HOME/expected-state.txt"
 
-rm "$HOME/.claude/skills/pstack-poteto-mode"
-mkdir "$HOME/.claude/skills/pstack-poteto-mode"
-printf '%s\n' unowned >"$HOME/.claude/skills/pstack-poteto-mode/SKILL.md"
+rm "$HOME/.claude/skills/pstack-architect"
+mkdir "$HOME/.claude/skills/pstack-architect"
+printf '%s\n' unowned >"$HOME/.claude/skills/pstack-architect/SKILL.md"
 if "$EXPERIMENT" off >"$HOME/unknown.out" 2>&1; then
 	exit 1
 fi
 grep -q 'preserving an unowned path' "$HOME/unknown.out"
 [ ! -e "$HOME/state/agent-skills/pstack.disabled" ]
-[ -L "$HOME/.codex/skills/pstack-poteto-mode" ]
-grep -qx unowned "$HOME/.claude/skills/pstack-poteto-mode/SKILL.md"
+[ -L "$HOME/.codex/skills/pstack-architect" ]
+grep -qx unowned "$HOME/.claude/skills/pstack-architect/SKILL.md"
 grep -qx keep "$HOME/.claude/skills/personal/SKILL.md"
 grep -qx transcript "$HOME/.codex/sessions/preserved.jsonl"

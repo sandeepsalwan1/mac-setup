@@ -5,8 +5,10 @@ local config = wezterm.config_builder()
 config.color_scheme = "rose-pine-moon"
 config.font = wezterm.font("Hack Nerd Font")
 config.font_size = 15.0
-config.window_background_opacity = 0.8
-config.macos_window_background_blur = 50
+config.window_background_opacity = 1.0
+config.macos_window_background_blur = 0
+config.max_fps = 30
+config.animation_fps = 10
 config.hide_tab_bar_if_only_one_tab = true
 
 -- Raise OSC 9/777 notifications even when the pane that sent them is focused.
@@ -18,7 +20,7 @@ config.window_decorations = "TITLE | RESIZE"
 
 -- Dim unfocused windows so the focused one is obvious at a glance.
 local UNFOCUSED_FOREGROUND_TEXT_HSB = { hue = 1.0, saturation = 0.25, brightness = 0.45 }
-local UNFOCUSED_WINDOW_BACKGROUND_OPACITY = 0.62
+local UNFOCUSED_WINDOW_BACKGROUND_OPACITY = 1.0
 
 -- get_config_overrides() hands back a copy, so the current value is never the
 -- same table we last stored; compare the fields instead of the identity.
@@ -31,7 +33,7 @@ local function same_text_hsb(actual, expected)
 		and actual.brightness == expected.brightness
 end
 
-wezterm.on("window-focus-changed", function(window)
+local function apply_focus(window)
 	local overrides = window:get_config_overrides() or {}
 	local text_hsb, opacity
 	if not window:is_focused() then
@@ -48,6 +50,9 @@ wezterm.on("window-focus-changed", function(window)
 	overrides.foreground_text_hsb = text_hsb
 	overrides.window_background_opacity = opacity
 	window:set_config_overrides(overrides)
-end)
+end
+
+wezterm.on("window-focus-changed", apply_focus)
+wezterm.on("window-config-reloaded", apply_focus)
 
 return config

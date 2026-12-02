@@ -149,8 +149,8 @@ to explicitly named SSH hosts.
 The reviewed public source registry is in `data/repos.md`.
 The reusable review prompts are in `prompts/`. `ten-gate-review.md` is the compact Ten Gate review,
 `ten-gate-review-portable.md` is the full version, and `ten-gate-review-runtime.md` takes explicit tool
-and evidence inputs. `ten-gate-review-runtime-latest.md` also preserves the deployment rehearsal and
-copied-pattern provenance gates. Set `TEN_GATE_CONTRACT` to its installed absolute path when using
+and evidence inputs. `ten-gate-review-runtime-latest.md` includes the deployment rehearsal, copied-pattern
+provenance, project lessons, reviewer checklists, and pipeline promotion gates. Set `TEN_GATE_CONTRACT` to its installed absolute path when using
 the Slim prompts. Its past deployment cases come from `HISTORICAL_MISTAKES`.
 `slim-builder.md` and `slim-reviewer.md` define the single writer and parallel
 reviewer roles. Each one takes runtime review and project inputs and contains no
@@ -164,8 +164,10 @@ review reports outside this repository.
 Backpass is pinned there and configured by `.backpassrc.json`. It treats
 `AGENTS.md` as this repository's canonical memory file and places accepted skill
 extractions under the tracked `skills/` directory. `backpass scan` is a local,
-model-free inventory. Model-backed analysis is deliberate periodic maintenance,
-and `backpass apply` remains an explicit evidence-review step.
+model-free inventory. Run model-backed maintenance when mistakes recur across
+sessions or a project memory file grows stale. Use
+`pstack-correct` for recurring code mistakes. The agent reviews the proposal and
+passes its decisions to `backpass apply --decisions`.
 
 ## macOS permissions
 
@@ -248,7 +250,7 @@ The repository keeps reviewed snapshots of:
 - lavish: create HTML artifacts for visual review
 - lavish-helper-for-personal: open local or server artifacts in Mac Chrome
 - no-mistakes: validate changes before publication
-- pstack-*: 46 native engineering and TypeScript skills with automatic Poteto guidance
+- pstack-*: architecture, code corrections, verification, TypeScript, and selected principles
 - quota-axi: report agent usage and remaining quota
 - read-all-adrs: read project decisions before continuing
 - remind: recap the task and recent progress
@@ -275,18 +277,13 @@ Some skills need an account, app, or local resource when invoked.
 `computer-use-cli` needs the official Codex runtime. Bundled snapshots follow
 this repository and `rebuild.sh`.
 
-Pstack adds 46 flat, namespaced skills with native `SKILL.md` discovery.
-Poteto mode loads at task start while the family is enabled. FirstMate keeps
-orchestration, and the harness keeps its configured model and effort. Engineering
-principles, context discipline, TypeScript, and clean-code guidance stay available.
-Visual artifacts use Lavish through the personal helper. Duplicate prompt and
-catch-up skills, recall, automate-me, figure-it-out, exhaust-the-design-space,
-swarm, setup/help, and the statechart renderer are excluded.
-Run `~/mac-setup/scripts/pstack-experiment off` to disable the whole family,
-`on` to restore it, or `status` to inspect it. Later setup and shared-profile syncs
-respect the same disabled marker. The switch preserves source content, other
-skills, and transcripts. Git retains the previous layout for rollback.
-See [source and adaptations](data/repos.md).
+Pstack installs Architect, Bro, Correct, the four verification skills, TypeScript
+best practices, and four principles: boundary discipline, fix root causes, never
+block on the human, and prove it works. Choose each skill by its description.
+Run `scripts/pstack-experiment off` to hide these skills, `on` to restore them,
+or `status` to check the selection. Setup respects the switch on later runs.
+The earlier full profile remains available in Git at `f97f6bf`.
+See [sources and adaptations](data/repos.md).
 
 Pi keeps declarative settings in this repository but runs from writable settings
 materialized by `scripts/setup-pi-runtime`, so version bookkeeping cannot modify
