@@ -110,7 +110,7 @@ EOF
 
 mkdir -p "$TEST_HOME/.claude" "$TEST_HOME/.codex" "$TEST_HOME/.config/opencode/plugins"
 mkdir -p "$TEST_HOME/.chrome-devtools-axi/sessions/named" "$TEST_PREFIX/lib/node_modules/data-only-tool"
-sleep 600 &
+tail -f "$TEST_MANIFEST" >/dev/null &
 BRIDGE_PID=$!
 trap 'kill "$BRIDGE_PID" 2>/dev/null || true; wait "$BRIDGE_PID" 2>/dev/null || true; dotfiles_test_cleanup' EXIT
 printf '{"pid":%s,"port":9421}\n' "$BRIDGE_PID" >"$BRIDGE_STATE"

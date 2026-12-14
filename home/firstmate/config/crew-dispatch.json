@@ -1,8 +1,8 @@
 {
   "default": {
     "harness": "codex",
-    "model": "gpt-5.5",
-    "effort": "xhigh"
+    "model": "gpt-6.3-astra",
+    "effort": "ultra"
   },
   "rules": []
 }

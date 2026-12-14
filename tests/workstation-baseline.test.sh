@@ -5,12 +5,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
 expected_npm='npm@12.2.2
 acpx@0.22.0
-backpass@0.1.46
+backpass@0.1.47
 chrome-devtools-axi@0.1.46
 chrome-devtools-mcp@1.13.0
-gh-axi@0.1.52
+gh-axi@0.1.53
 lavish-axi@0.1.100
-quota-axi@0.1.70
+quota-axi@0.1.74
 tasks-axi@0.2.6
 @earendil-works/pi-coding-agent@1.5.2'
 actual_npm="$(grep -Ev '^[[:space:]]*(#|$)' "$ROOT/home/npm-globals.txt")"
