@@ -1,6 +1,6 @@
 # Mac FirstMate preferences
 
-Use Codex with GPT-6.3 Astra and ultra reasoning as the default for this FirstMate and its workers.
+Use Codex with GPT-6.3 Astra and xhigh reasoning as the default for this FirstMate and its workers.
 
 Use the normal workflow by default. Enter a dynamic workflow only when it is suggested for the task. Most tasks do not need it. Keep routine work direct and fast.
 

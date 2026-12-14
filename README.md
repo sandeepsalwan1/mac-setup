@@ -328,7 +328,7 @@ After bootstrap, run `fm` or `firstmate`. The launcher opens Codex from
 Its native session-start instructions initialize the home.
 Fresh installs clone the maintained `sandeepsalwan1/firstmate` fork with Pi 1.2 compatibility fixes.
 
-Codex, FirstMate and its default workers use GPT-6.3 Astra at `ultra`. Sign in to an OpenAI account with access. Codex reads the context size from its model catalog.
+Codex, FirstMate and its default workers use GPT-6.3 Astra at `xhigh`. Pi also defaults to `xhigh`. Use Codex’s `-c model_reasoning_effort=ultra` or Pi’s `--thinking max` for a single run on a model that supports that level. Sign in to an OpenAI account with access. Codex reads the context size from its model catalog.
 
 The captain preferences say to use the normal workflow by default and enter a
 dynamic workflow only when suggested. The fixed worker profile starts with no

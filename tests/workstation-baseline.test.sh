@@ -37,7 +37,7 @@ fi
 jq -e '
   .defaultProvider == null
   and .defaultModel == null
-  and .defaultThinkingLevel == "max"
+  and .defaultThinkingLevel == "xhigh"
   and .packages == [
     "npm:pi-web-access@0.47.0",
     "npm:@ryan_nookpi/pi-extension-codex-fast-mode@0.2.9",

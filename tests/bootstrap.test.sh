@@ -115,7 +115,7 @@ cmp -s "$TEST_REPO/home/.codex/mac-firstmate.config.toml" "$TEST_HOME/.codex/mac
 	fail 'bootstrap did not initialize the FirstMate model profile'
 [ "$(cat "$TEST_HOME/firstmate/AGENTS.md")" = '# Upstream FirstMate instructions' ] ||
 	fail 'bootstrap changed upstream FirstMate instructions'
-jq -e '.default == {"harness":"codex","model":"gpt-6.3-astra","effort":"ultra"} and .rules == []' \
+jq -e '.default == {"harness":"codex","model":"gpt-6.3-astra","effort":"xhigh"} and .rules == []' \
 	"$TEST_HOME/firstmate/config/crew-dispatch.json" >/dev/null ||
 	fail 'bootstrap did not initialize the fixed worker default'
 "$TEST_PYTHON" - "$TEST_HOME/.codex/config.toml" <<'PY'
@@ -125,7 +125,7 @@ from pathlib import Path
 
 settings = tomllib.loads(Path(sys.argv[1]).read_text())
 assert settings["model"] == "gpt-6.3-astra"
-assert settings["model_reasoning_effort"] == "ultra"
+assert settings["model_reasoning_effort"] == "xhigh"
 assert "model_context_window" not in settings
 PY
 mkdir -p "$TMP_ROOT/launch-bin"

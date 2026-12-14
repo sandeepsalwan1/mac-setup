@@ -1,4 +1,4 @@
 model = "gpt-6.3-astra"
 model_provider = "openai"
-model_reasoning_effort = "ultra"
+model_reasoning_effort = "xhigh"
 model_auto_compact_token_limit = 272000
