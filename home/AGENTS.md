@@ -1,6 +1,5 @@
 # global agent instructions
 
-- Load `~/AGENTS.local.md` when it exists. Its private machine rules override this public baseline.
 - Never use em dash "—".
 - When making technical decisions, do not give much weight to development cost.
   Instead, prefer quality, simplicity, robustness, scalability, and long term maintainability.
@@ -12,6 +11,7 @@
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
 - Prefer integration tests and logs over unit tests.
+- No code comments, code is the source of truth.
 - Work independently, unblock yourself, you have full permission. Don't ask unless only something I can do. Do it.
 - Plan deviations: while implementing an explicitly discussed plan (e.g. lavish, PRD), if a material deviation is necessary, create local-only `decisions-HH-MM.md` recording the requested plan, the deviation, and the reason.
 - Follow YAGNI principles.
@@ -20,32 +20,8 @@
 - Keep Codex Computer Use installed and enabled. Use native CLI skills and keep other MCP servers disabled.
 - Never delete or prune session transcripts under `.kiro`, `.claude`, or `.codex`.
 - Auto-apply Backpass when cross-session friction recurs or project instructions grow stale. Use `pstack-correct` to find an enforceable fix for repeated code mistakes.
-- Before launching workers or a long run, read `token-budget` when installed.
 - prioritize working fast & moving fast
 - If something makes sense to run in parallel, to save time, run it in parallel!
   Independent work runs in parallel  by default. Sequential is the exception and
   needs a reason. Triggers: multiple files, API calls, uploads, searches, subagents.
   Before any loop over 2+ items ask: does item 2 need item 1's result? If no, parallel.
-- Succinct and to the point; link references. No vague words like "comprehensive".
-
-## Coding Rules
-
-- No code comments, code is the source of truth.
-
-## Commit Rules
-
-
-For commit title, use one: build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test; no emoji (e.g. "fix: color bug").
-
-For commit body, use
-
-```
-Summary:
-- <any quirks or reasonings behind the change(s)>
-Testing:
-- <testing done>
-Related:
-- <any references or related pull requests, do not include the current one>
-```
-
-- Unknown changes belong to another agent. Stop on conflicts, but continue within your own scope.
